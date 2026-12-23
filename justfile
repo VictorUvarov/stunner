@@ -89,6 +89,10 @@ fuzz time="30s":
     go test -fuzz FuzzParse -fuzztime {{time}} ./internal/stunmsg
     go test -fuzz FuzzBuild -fuzztime {{time}} ./internal/stunmsg
 
+# Pin the linter to a release that builds with Go 1.25.
+install-lint:
+    go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2
+
 # Vet, format-check, and tidy-check — the pre-commit sweep.
 lint:
     #!/usr/bin/env bash
@@ -101,8 +105,7 @@ lint:
     # golangci-lint installs to GOPATH/bin, which isn't always on PATH.
     export PATH="$(go env GOPATH)/bin:$PATH"
     if ! command -v golangci-lint >/dev/null; then
-        echo "golangci-lint not found; install with:"
-        echo "  go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest"
+        echo "golangci-lint not found; run just install-lint"
         exit 1
     fi
     golangci-lint run ./...
