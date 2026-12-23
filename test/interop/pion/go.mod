@@ -1,6 +1,6 @@
 module stun-interop-pion
 
-go 1.25.14
+go 1.27.5
 
 require github.com/pion/stun/v3 v3.1.6
 

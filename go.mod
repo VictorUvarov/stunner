@@ -1,6 +1,6 @@
 module stun
 
-go 1.25.14
+go 1.27.5
 
 require (
 	github.com/pion/dtls/v3 v3.1.14

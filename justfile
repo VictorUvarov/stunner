@@ -89,9 +89,9 @@ fuzz time="30s":
     go test -fuzz FuzzParse -fuzztime {{time}} ./internal/stunmsg
     go test -fuzz FuzzBuild -fuzztime {{time}} ./internal/stunmsg
 
-# Pin the linter to a release that builds with Go 1.25.
+# Pin the linter to a release that builds with Go 1.27.
 install-lint:
-    go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2
+    go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 
 # Vet, format-check, and tidy-check — the pre-commit sweep.
 lint:

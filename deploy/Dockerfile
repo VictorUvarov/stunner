@@ -1,5 +1,5 @@
 # Build stage — static binary, no cgo, so the runtime stage can be empty.
-FROM golang:1.26 AS build
+FROM golang:1.27.5 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
