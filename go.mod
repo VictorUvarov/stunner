@@ -3,7 +3,7 @@ module stun
 go 1.25.0
 
 require (
-	github.com/pion/dtls/v3 v3.1.13
+	github.com/pion/dtls/v3 v3.1.14
 	github.com/pion/transport/v4 v4.0.2
 	golang.org/x/text v0.39.0
 )
